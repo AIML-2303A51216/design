@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Factory Method Demo - Product Creation</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #e3f2fd, #fce4ec);
+      padding: 30px;
+      margin: 0;
+      color: #333;
+    }
+
+    h2 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 20px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin: 15px 0 5px;
+    }
+
+    select, button {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    select:focus, button:focus {
+      border-color: #2196f3;
+      box-shadow: 0 0 8px rgba(33, 150, 243, 0.4);
+    }
+
+    button {
+      background: #2196f3;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+    }
+
+    button:hover {
+      background: #1976d2;
+    }
+
+    .output {
+      border: 1px solid #ddd;
+      padding: 15px;
+      background: #fafafa;
+      margin-top: 20px;
+      min-height: 120px;
+      border-radius: 10px;
+    }
+
+    .product {
+      padding: 12px;
+      margin: 8px 0;
+      background: #e3f2fd;
+      border-left: 6px solid #2196f3;
+      border-radius: 6px;
+      font-size: 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      animation: fadeIn 0.4s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Factory Method Demo - Product Creation</h2>
+    <p>Select a product type and create objects dynamically:</p>
+
+    <label for="productType">Choose Product:</label>
+    <select id="productType">
+      <option value="electronics">Electronics</option>
+      <option value="clothing">Clothing</option>
+      <option value="book">Book</option>
+    </select>
+
+    <button onclick="createProduct()">Create Product</button>
+
+    <div class="output" id="output">
+      <b>Created Products:</b><br>
+    </div>
+  </div>
+
+  <script>
+    // Product Classes
+    class Electronics {
+      constructor() { this.type = "Electronics"; }
+      info() { return "📱 Electronics product created."; }
+    }
+    class Clothing {
+      constructor() { this.type = "Clothing"; }
+      info() { return "👕 Clothing product created."; }
+    }
+    class Book {
+      constructor() { this.type = "Book"; }
+      info() { return "📖 Book product created."; }
+    }
+
+    // Factory Method
+    class ProductFactory {
+      static createProduct(productType) {
+        switch(productType) {
+          case "electronics": return new Electronics();
+          case "clothing": return new Clothing();
+          case "book": return new Book();
+          default: throw new Error("Unknown Product Type");
+        }
+      }
+    }
+
+    // UI Function
+    function createProduct() {
+      const type = document.getElementById("productType").value;
+      const product = ProductFactory.createProduct(type);
+      const output = document.getElementById("output");
+      const div = document.createElement("div");
+      div.className = "product";
+      div.textContent = product.info();
+      output.appendChild(div);
+    }
+  </script>
+</body>
+</html>
